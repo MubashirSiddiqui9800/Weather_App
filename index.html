@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600">
+
+  <!-- Weather Card -->
+  <div class="w-[90%] max-w-md bg-white/20 backdrop-blur-lg rounded-3xl p-6 text-white shadow-2xl">
+    <!-- Search -->
+    <div class="flex gap-2 mb-6">
+      <input
+        id="cityInput"
+        type="text"
+        placeholder="Enter city name"
+        class="w-full px-4 py-3 rounded-xl text-gray-800 outline-none"
+      />
+      <button
+        id="searchBtn"
+        class="bg-white text-blue-600 px-5 py-3 rounded-xl font-semibold hover:bg-gray-200 transition"
+      >
+        Search
+      </button>
+    </div>
+
+    <!-- Weather Info -->
+    <div class="text-center">
+      <img
+        id="weatherIcon"
+        src="https://openweathermap.org/img/wn/01d@2x.png"
+        alt="weather icon"
+        class="mx-auto w-24"
+      />
+
+      <h1 id="temperature" class="text-5xl font-semibold mt-2">
+        --°C
+      </h1>
+
+      <p id="weatherCondition" class="text-xl mt-1 capitalize">
+        Clear Sky
+      </p>
+
+      <p id="cityName" class="text-lg mt-1 opacity-80">
+        City Name
+      </p>
+    </div>
+
+    <!-- Extra Info -->
+    <div class="grid grid-cols-2 gap-4 mt-8 text-center">
+      <div class="bg-white/20 rounded-xl p-4">
+        <p class="text-sm opacity-80">Humidity</p>
+        <p id="humidity" class="text-xl font-semibold">--%</p>
+      </div>
+
+      <div class="bg-white/20 rounded-xl p-4">
+        <p class="text-sm opacity-80">Wind Speed</p>
+        <p id="windSpeed" class="text-xl font-semibold">-- km/h</p>
+      </div>
+    </div>
+
+    <!-- Error Message -->
+    <p id="errorMsg" class="text-center text-red-200 mt-4 hidden">
+      City not found
+    </p>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
